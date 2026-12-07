@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg: #0d0e11;
+  --surface: #16171c;
+  --surface-elevated: #1e2028;
+  --border: #2c2a27;
+  --border-gold: rgba(200, 164, 93, 0.36);
+  --gold: #c8a45d;
+  --gold-hover: #dfbe7a;
+  --gold-soft: rgba(200, 164, 93, 0.12);
+  --arcane: #5b9a8b;
+  --arcane-soft: rgba(91, 154, 139, 0.14);
+  --text: #efe9dc;
+  --text-muted: #9e9789;
+  --emerald: #34a876;
+  --emerald-soft: rgba(52, 168, 118, 0.13);
+  --crimson: #c94a52;
+  --crimson-soft: rgba(201, 74, 82, 0.14);
+  --amber: #d99b38;
+  --amber-soft: rgba(217, 155, 56, 0.14);
+  --sapphire: #4e8ec9;
+  --sapphire-soft: rgba(78, 142, 201, 0.14);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="light"] {
+  --bg: #f5f1e6;
+  --surface: #fcfbf7;
+  --surface-elevated: #efe9da;
+  --border: #dcd4c0;
+  --border-gold: rgba(154, 116, 43, 0.42);
+  --gold: #9a742b;
+  --gold-hover: #7f5e20;
+  --gold-soft: rgba(154, 116, 43, 0.11);
+  --arcane: #2f6f62;
+  --arcane-soft: rgba(47, 111, 98, 0.12);
+  --text: #1c1917;
+  --text-muted: #57534e;
+  --emerald: #1e7e55;
+  --emerald-soft: rgba(30, 126, 85, 0.12);
+  --crimson: #a62c34;
+  --crimson-soft: rgba(166, 44, 52, 0.12);
+  --amber: #a86b14;
+  --amber-soft: rgba(168, 107, 20, 0.13);
+  --sapphire: #2a6399;
+  --sapphire-soft: rgba(42, 99, 153, 0.12);
+  --shadow: 0 10px 26px rgba(28, 25, 23, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.font-rpg {
+  font-family: var(--font-cinzel), "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  letter-spacing: 0.04em;
+}
+
+.font-code {
+  font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+/* Skyrim-inspired hairline divider with center diamond */
+.rpg-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--border-gold);
+}
+.rpg-divider::before,
+.rpg-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-gold), transparent);
+}
+
+/* Refined RPG Surface Card */
+.rpg-card {
+  position: relative;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.rpg-card-hover:hover {
+  border-color: var(--border-gold);
+}
+
+.rpg-card-ornate::before,
+.rpg-card-ornate::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  opacity: 0.7;
+}
+.rpg-card-ornate::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid var(--gold);
+  border-left: 1.5px solid var(--gold);
+}
+.rpg-card-ornate::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid var(--gold);
+  border-right: 1.5px solid var(--gold);
+}
+
+.btn-gold {
+  background-color: var(--gold);
+  color: #0d0e11;
+  transition: background-color 180ms ease, opacity 180ms ease;
+}
+.btn-gold:hover:not(:disabled) {
+  background-color: var(--gold-hover);
+}
+[data-theme="light"] .btn-gold {
+  color: #fcfbf7;
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 1px solid var(--border-gold);
+  color: var(--text);
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--gold-soft);
+  border-color: var(--gold);
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
