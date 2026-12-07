@@ -5,10 +5,8 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
   ArrowLeft,
-  ArrowRight,
   CheckCircle2,
   XCircle,
-  Sparkles,
   Lightbulb,
   BookOpen,
 } from "lucide-react";
@@ -84,8 +82,8 @@ export default function LessonDetailPage() {
       </div>
 
       {/* Header */}
-      <header className="rpg-card rpg-card-ornate rounded-lg p-6 space-y-2">
-        <div className="text-xs uppercase tracking-widest font-rpg" style={{ color: "var(--gold)" }}>
+      <header className="rpg-card rpg-card-ornate rounded-sm p-6 space-y-2">
+        <div className="text-xs font-rpg font-semibold" style={{ color: "var(--gold)" }}>
           {lesson.chapterNumber} · {lesson.levelTag} · {lesson.duration}
         </div>
         <h1 className="font-rpg text-2xl sm:text-3xl font-bold">{lesson.rpgTitle}</h1>
@@ -146,19 +144,16 @@ export default function LessonDetailPage() {
 
       {/* Interactive Mini Quiz */}
       <section className="rpg-card rpg-card-ornate rounded-lg p-6 space-y-5" data-testid="lesson-quiz">
-        <div className="flex items-center justify-between gap-2 pb-3" style={{ borderBottom: "1px solid var(--border)" }}>
-          <div>
-            <div className="text-xs uppercase tracking-widest font-rpg" style={{ color: "var(--gold)" }}>
-              {tx("Ujian Pemahaman Bab", "Chapter Mastery Check")}
-            </div>
-            <h2 className="font-rpg text-lg font-bold mt-0.5">
-              {tx(
-                `Jawab Benar Semua untuk Klaim +${lesson.xpReward} XP`,
-                `Answer All Correctly to Claim +${lesson.xpReward} XP`
-              )}
-            </h2>
+        <div className="pb-3" style={{ borderBottom: "1px solid var(--border)" }}>
+          <div className="text-xs font-rpg font-semibold" style={{ color: "var(--gold)" }}>
+            {tx("Ujian Pemahaman Bab", "Chapter Mastery Check")}
           </div>
-          <Sparkles className="w-5 h-5" style={{ color: "var(--gold)" }} />
+          <h2 className="font-rpg text-lg font-bold mt-0.5">
+            {tx(
+              `Jawab Benar Semua untuk Klaim +${lesson.xpReward} XP`,
+              `Answer All Correctly to Claim +${lesson.xpReward} XP`
+            )}
+          </h2>
         </div>
 
         <div className="space-y-5">
@@ -248,10 +243,9 @@ export default function LessonDetailPage() {
             {nextLesson && (
               <Link
                 href={`/learn/${nextLesson.slug}`}
-                className="btn-outline px-4 py-2 rounded text-xs font-semibold inline-flex items-center gap-1.5"
+                className="btn-outline px-4 py-2 rounded-sm text-xs font-semibold inline-flex items-center"
               >
                 {tx("Bab Berikutnya", "Next Tome")}
-                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             )}
           </div>

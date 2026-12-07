@@ -255,10 +255,10 @@ Tambahkan \`min + 1\` dan \`max - 1\`:
     content: `# Cheatsheet Playwright Modern & Anti-Flaky (TestCraft)
 
 ## 1. Urutan Prioritas Locator (Terbaik -> Hindari)
-1. \`page.getByRole('button', { name: 'Checkout' })\` — Paling tangguh & memverifikasi aksesibilitas.
-2. \`page.getByLabel('Email')\` — Ideal untuk form input.
+1. \`page.getByRole('button', { name: 'Checkout' })\`: paling tangguh dan memverifikasi aksesibilitas.
+2. \`page.getByLabel('Email')\`: ideal untuk form input.
 3. \`page.getByPlaceholder('Masukkan kode promo')\`
-4. \`page.getByTestId('promo-apply-btn')\` — Sangat stabil untuk elemen dinamis.
+4. \`page.getByTestId('promo-apply-btn')\`: sangat stabil untuk elemen dinamis.
 5. **Hindari:** XPath panjang absolut (\`/html/body/div[3]/div[2]/button\`) atau ID acak (\`#btn-938471\`).
 
 ---

@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Bug, ArrowRight, CheckCircle2, ScrollText, ShieldAlert } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { getBugCases } from "@/data/bugCases";
 import { useProgress } from "@/context/ProgressContext";
 import { useLanguage } from "@/context/LanguageContext";
@@ -17,8 +17,8 @@ export default function BugHuntIndexPage() {
     <main className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <div className="text-xs uppercase tracking-widest font-rpg" style={{ color: "var(--crimson)" }}>
-            03 · Bounty Board — Bug Hunting Arena
+          <div className="font-rpg text-xs font-semibold" style={{ color: "var(--gold)" }}>
+            Bounty Board · Bug Hunting Arena
           </div>
           <h1 className="font-rpg text-2xl sm:text-3xl font-bold mt-1">
             {tx("Kontrak Perburuan Bug & Regression Testing", "Bug Hunting Contracts & Regression Testing")}
@@ -39,43 +39,18 @@ export default function BugHuntIndexPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-        <div className="rpg-card rounded-lg p-4 flex items-start gap-3">
-          <ScrollText className="w-4 h-4 shrink-0 mt-0.5" style={{ color: "var(--gold)" }} />
-          <div>
-            <div className="font-semibold">{tx("1. Baca Spec / PRD", "1. Read the Spec / PRD")}</div>
-            <p className="mt-0.5" style={{ color: "var(--text-muted)" }}>
-              {tx(
-                "Bug adalah ketidaksesuaian antara perilaku aplikasi nyata dengan dokumen spesifikasi.",
-                "A bug is a mismatch between actual software behavior and its specification."
-              )}
-            </p>
-          </div>
-        </div>
-        <div className="rpg-card rounded-lg p-4 flex items-start gap-3">
-          <Bug className="w-4 h-4 shrink-0 mt-0.5" style={{ color: "var(--crimson)" }} />
-          <div>
-            <div className="font-semibold">{tx("2. Uji Sprint 2 (Buggy)", "2. Test Sprint 2 (Buggy)")}</div>
-            <p className="mt-0.5" style={{ color: "var(--text-muted)" }}>
-              {tx(
-                "Gunakan Negative Testing & Boundary Value untuk memicu perilaku menyimpang.",
-                "Apply Negative Testing and Boundary Values to trigger faulty behavior."
-              )}
-            </p>
-          </div>
-        </div>
-        <div className="rpg-card rounded-lg p-4 flex items-start gap-3">
-          <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" style={{ color: "var(--arcane)" }} />
-          <div>
-            <div className="font-semibold">{tx("3. Tulis & Triage Report", "3. File & Triage Report")}</div>
-            <p className="mt-0.5" style={{ color: "var(--text-muted)" }}>
-              {tx(
-                "Pilih Severity & Priority yang tepat untuk bonus Guild Gold + contoh laporan Senior QA!",
-                "Pick accurate Severity & Priority for bonus Guild Gold + Senior QA report examples!"
-              )}
-            </p>
-          </div>
-        </div>
+      <div
+        className="py-3.5 text-xs leading-relaxed"
+        style={{
+          borderTop: "1px solid var(--border)",
+          borderBottom: "1px solid var(--border)",
+          color: "var(--text-muted)",
+        }}
+      >
+        {tx(
+          "Alur pengujian: baca Spec/PRD terlebih dahulu, bandingkan perilaku Sprint 1 (Clean) dengan Sprint 2 (Buggy) menggunakan Negative Testing dan Boundary Value, lalu catat temuan di Bug Report Ledger untuk dinilai akurasi Severity dan Priority-nya.",
+          "Workflow: read the Spec/PRD first, compare Sprint 1 (Clean) against Sprint 2 (Buggy) using Negative Testing and Boundary Values, then file each finding in the Bug Report Ledger for Severity and Priority grading."
+        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -144,9 +119,8 @@ export default function BugHuntIndexPage() {
                   )}
                 </div>
 
-                <span className="btn-gold px-4 py-2 rounded text-xs font-semibold inline-flex items-center gap-1.5">
+                <span className="btn-gold px-4 py-2 rounded-sm text-xs font-semibold inline-flex items-center">
                   {tx("Buka Arena", "Enter Arena")}
-                  <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </div>
             </Link>

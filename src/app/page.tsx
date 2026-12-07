@@ -2,30 +2,20 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  BookOpen,
-  FlaskConical,
-  Bug,
-  Radio,
-  Cpu,
-  ScrollText,
-  Sparkles,
-  CheckCircle2,
-  Coins,
-  Award,
-} from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { useProgress } from "@/context/ProgressContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { LESSONS } from "@/data/lessons";
+import { getBugCases } from "@/data/bugCases";
 
 export default function HomePage() {
-  const { tx } = useLanguage();
+  const { lang, tx } = useLanguage();
   const { progress, levelInfo, levelPercent, equippedTitleObj, completeTrialQuest } = useProgress();
   const [trialPrice, setTrialPrice] = useState<string>("50");
   const [calcValue, setCalcValue] = useState<number>(50);
   const [feedback, setFeedback] = useState<{ type: "hint" | "success"; text: string } | null>(null);
 
+  const bugCases = getBugCases(lang);
   const discountedPrice = Math.round(calcValue * 0.9);
   const isBugTriggered = calcValue > 0 && calcValue < 100;
 
@@ -40,8 +30,8 @@ export default function HomePage() {
       setFeedback({
         type: "hint",
         text: tx(
-          "Coba uji dengan angka di bawah 100 Gold (misal 50 atau 99 — teknik Boundary Value!), lalu klik Hitung untuk membuktikan bug diskonnya.",
-          "Try testing a value below 100 Gold (such as 50 or 99 — Boundary Value Analysis!), then click Calculate to prove the discount bug."
+          "Uji dengan angka di bawah 100 Gold (misal 50 atau 99 untuk menguji titik batas), lalu tekan Hitung untuk membuktikan bug diskonnya.",
+          "Test a value below 100 Gold (such as 50 or 99 to test the lower boundary), then click Calculate to verify the discount defect."
         ),
       });
       return;
@@ -51,133 +41,141 @@ export default function HomePage() {
       type: "success",
       text: newlyDone
         ? tx(
-            "Anomali terkonfirmasi! Kamu baru saja mempraktikkan Boundary Value Analysis & menemukan Logic Bug. (+50 XP & +20 Gold tersimpan otomatis!)",
-            "Anomaly confirmed! You just applied Boundary Value Analysis and caught a Logic Bug. (+50 XP & +20 Gold saved automatically!)"
+            "Anomali terkonfirmasi. Kamu baru saja memakai Boundary Value Analysis dan menemukan logic bug (+50 XP dan +20 Gold tersimpan).",
+            "Anomaly confirmed. You applied Boundary Value Analysis and caught a logic bug (+50 XP and +20 Gold saved)."
           )
         : tx(
-            "Trial Quest sudah selesai! Lanjutkan perjalananmu di Codex atau Bounty Board untuk mengumpulkan lebih banyak XP & Guild Gold.",
-            "Trial Quest already completed! Continue in the Codex or Bounty Board to earn more XP & Guild Gold."
+            "Trial Quest sudah selesai. Lanjutkan ke Codex atau Bounty Board untuk mengumpulkan XP dan Guild Gold berikutnya.",
+            "Trial Quest is already complete. Continue in the Codex or Bounty Board to earn your next XP and Guild Gold."
           ),
     });
   };
 
-  return (
-    <main className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-12">
-      {/* HERO SECTION */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div className="lg:col-span-7 space-y-5">
-          <div
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs"
-            style={{
-              backgroundColor: "var(--arcane-soft)",
-              border: "1px solid rgba(91,154,139,0.35)",
-              color: "var(--arcane)",
-            }}
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>
-              {tx(
-                "Gratis · Tanpa Wajib Login · Progress Tiap Pengguna Tersimpan Otomatis",
-                "Free · No Login Required · Personal Progress Saved Automatically"
-              )}
-            </span>
-          </div>
+  const guildChambers = [
+    {
+      numeral: "I",
+      href: "/learn",
+      rpg: "Codex",
+      qa: tx("Kurikulum ISTQB 4.0 & Mini Kuis", "ISTQB 4.0 Curriculum & Quizzes"),
+      scope: tx(
+        "Lima bab ringkas dari QA mindset, STLC, BVA/EP, Severity vs Priority, hingga dasar API dan Playwright.",
+        "Five concise chapters covering QA mindset, STLC, BVA/EP, Severity vs Priority, plus API and Playwright foundations."
+      ),
+      stat: `${progress.completedLessons.length}/${LESSONS.length} ${tx("bab", "tomes")}`,
+    },
+    {
+      numeral: "II",
+      href: "/test-design",
+      rpg: "Alchemy Forge",
+      qa: "Boundary Value Analysis & Equivalence Partitioning",
+      scope: tx(
+        "Racik kumpulan angka uji untuk skenario batas umur, voucher, dan panjang password dengan evaluasi coverage otomatis.",
+        "Assemble lean test datasets for age limits, voucher ranges, and password length rules with live coverage grading."
+      ),
+      stat: `${progress.completedBvaLabs.length}/3 ${tx("lab", "labs")}`,
+    },
+    {
+      numeral: "III",
+      href: "/api-lab",
+      rpg: "Arcane Relay",
+      qa: tx("REST API Sandbox Nyata", "Live REST API Sandbox"),
+      scope: tx(
+        "Uji endpoint /api/sandbox/auth dan /api/sandbox/books langsung di browser atau salin cURL ke Postman dan Playwright.",
+        "Test real /api/sandbox/auth and /api/sandbox/books endpoints in-browser or copy cURL into Postman and Playwright."
+      ),
+      stat: `${progress.completedApiMissions.length}/4 ${tx("misi", "missions")}`,
+    },
+    {
+      numeral: "IV",
+      href: "/automation-lab",
+      rpg: "Golem Foundry",
+      qa: tx("Arena Locator Playwright, Cypress, & Selenium", "Playwright, Cypress, & Selenium Obstacle Lab"),
+      scope: tx(
+        "Enam komponen DOM nyata: Dynamic ID, AJAX wait, flaky button, overlapped scroll, open Shadow DOM, dan iframe dengan toggle data-testid.",
+        "Six real DOM hurdles: Dynamic ID, AJAX waits, flaky retries, overlapped scrolling, open Shadow DOM, and iframe with a data-testid toggle."
+      ),
+      stat: `${progress.completedAutomation.length}/6 ${tx("skenario", "obstacles")}`,
+    },
+  ];
 
-          <h1 className="font-rpg text-3xl sm:text-4xl lg:text-[42px] font-bold leading-tight">
-            {tx("Tempa Keahlian ", "Forge Your ")}
+  return (
+    <main className="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 space-y-20">
+      {/* SECTION 1: ASYMMETRIC EDITORIAL HERO + LIVE TRIAL QUEST */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="lg:col-span-7 pt-2 space-y-6">
+          <h1 className="font-rpg text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.16] tracking-tight">
+            {tx("Belajar ", "Learn ")}
             <span style={{ color: "var(--gold)" }}>Quality Assurance</span>
-            {tx(" Lewat Misi Praktik Nyata", " Craft Through Real Hands-On Quests")}
+            {tx(" Lewat Bug Nyata, Bukan Sekadar Teori.", " Through Real Bugs, Not Static Theory.")}
           </h1>
 
           <p className="text-sm sm:text-base leading-relaxed max-w-xl" style={{ color: "var(--text-muted)" }}>
             {tx(
-              "Pelajari kurikulum standar ISTQB CTFL 4.0 dan praktikkan langsung: racik data uji BVA/EP, buru bug tersembunyi berbasis Spec/PRD, tembak REST API asli, hingga kuasai locator Playwright—sambil kumpulkan XP, Level, dan Guild Gold.",
-              "Master the ISTQB CTFL 4.0 curriculum through live practice: design BVA/EP test data, hunt hidden bugs against real PRDs, test live REST APIs, and conquer Playwright locators—while earning XP, Levels, and Guild Gold."
+              "TestCraft adalah ruang latihan QA terbuka yang bisa langsung dipakai tanpa wajib login. Uji aplikasi berbug melawan dokumen PRD, racik data BVA/EP, tembak REST API asli, dan latih script Playwright. Progres tiap pengguna tersimpan otomatis di browser atau bisa disinkronkan lewat akun Supabase.",
+              "TestCraft is an open QA practice guild you can use immediately with no required login. Test buggy apps against real PRDs, design BVA/EP datasets, call live REST APIs, and practice Playwright locators. Progress saves automatically in your browser and can sync across devices via Supabase."
             )}
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="flex flex-wrap items-center gap-4 pt-2">
             <Link
               href="/learn"
               data-testid="cta-start-learn"
-              className="btn-gold px-5 py-2.5 rounded text-sm font-semibold flex items-center gap-2"
+              className="btn-gold px-6 py-3 min-h-[44px] inline-flex items-center rounded-sm text-sm font-semibold"
             >
-              {tx("Mulai Jalur Belajar", "Start Learning Path")}
-              <ArrowRight className="w-4 h-4" />
+              {tx("Mulai dari Codex QA", "Start in the QA Codex")}
             </Link>
             <Link
               href="/bug-hunt"
               data-testid="cta-bug-hunt"
-              className="btn-outline px-5 py-2.5 rounded text-sm font-medium flex items-center gap-2"
+              className="btn-outline px-6 py-3 min-h-[44px] inline-flex items-center rounded-sm text-sm font-medium"
             >
-              <Bug className="w-4 h-4" style={{ color: "var(--crimson)" }} />
-              {tx("Langsung ke Bug Hunt", "Jump to Bug Hunt")}
+              {tx("Buka Arena Bug Hunt", "Open Bug Hunt Arena")}
             </Link>
-          </div>
-
-          <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-xs" style={{ color: "var(--text-muted)" }}>
-            <div className="flex items-center gap-2">
-              <span className="font-code font-semibold" style={{ color: "var(--gold)" }}>
-                {tx("5 Modul", "5 Modules")}
-              </span>
-              <span>Manual → API → Automation</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="font-code font-semibold" style={{ color: "var(--arcane)" }}>
-                Level → Gold
-              </span>
-              <span>{tx("Tukar Gelar & Cheatsheet QA", "Redeem Titles & QA Cheatsheets")}</span>
-            </div>
           </div>
         </div>
 
-        {/* INTERACTIVE 10-SECOND TRIAL QUEST */}
+        {/* Single Focal Elevated Ledger Card */}
         <div className="lg:col-span-5">
-          <div className="rpg-card rpg-card-ornate rounded-lg p-5 space-y-4" data-testid="trial-quest-card">
+          <div className="rpg-card rpg-card-ornate rounded-sm p-6 space-y-4" data-testid="trial-quest-card">
             <div
-              className="flex items-center justify-between gap-2 pb-3"
+              className="flex items-baseline justify-between gap-2 pb-3"
               style={{ borderBottom: "1px solid var(--border)" }}
             >
               <div>
-                <div className="text-[11px] uppercase tracking-widest font-rpg" style={{ color: "var(--gold)" }}>
-                  {tx("Trial Quest · Uji Coba 10 Detik", "Trial Quest · 10-Second Challenge")}
+                <div className="font-rpg text-xs font-semibold" style={{ color: "var(--gold)" }}>
+                  {tx("Latihan Cepat", "Quick Trial")}
                 </div>
-                <h2 className="text-sm font-semibold mt-0.5">
-                  {tx("Temukan 1 Bug di Kalkulator Potion", "Find 1 Bug in the Potion Calculator")}
+                <h2 className="text-base font-semibold mt-0.5">
+                  {tx("Temukan 1 Bug di Kalkulator Diskon", "Catch 1 Bug in the Discount Calculator")}
                 </h2>
               </div>
               <span
-                className="font-code text-[11px] px-2 py-0.5 rounded shrink-0"
-                style={{
-                  backgroundColor: progress.trialQuestDone ? "var(--emerald-soft)" : "var(--amber-soft)",
-                  color: progress.trialQuestDone ? "var(--emerald)" : "var(--amber)",
-                  border: "1px solid var(--border)",
-                }}
+                className="font-code text-xs shrink-0"
+                style={{ color: progress.trialQuestDone ? "var(--emerald)" : "var(--text-muted)" }}
               >
-                {progress.trialQuestDone ? "1 / 1 FOUND" : "0 / 1 BUG"}
+                {progress.trialQuestDone ? tx("1/1 selesai", "1/1 done") : "0/1"}
               </span>
             </div>
 
             <div
-              className="rounded p-3 text-xs space-y-1"
+              className="rounded-sm p-3.5 text-xs space-y-1"
               style={{ backgroundColor: "var(--bg)", border: "1px solid var(--border)" }}
             >
-              <div className="font-semibold flex items-center gap-1.5" style={{ color: "var(--gold)" }}>
-                <ScrollText className="w-3.5 h-3.5" />
-                Spec / Acceptance Criteria:
+              <div className="font-semibold" style={{ color: "var(--text)" }}>
+                Acceptance Criteria
               </div>
-              <p style={{ color: "var(--text-muted)" }}>
+              <p className="leading-relaxed" style={{ color: "var(--text-muted)" }}>
                 {tx(
-                  "Diskon 10% hanya berlaku jika total belanja minimal 100 Gold. Di bawah 100 Gold, harga tetap utuh.",
-                  "10% discount only applies when the total order is at least 100 Gold. Below 100 Gold, no discount may apply."
+                  "Diskon 10% hanya berlaku jika total belanja minimal 100 Gold. Di bawah 100 Gold, harga harus tetap utuh.",
+                  "The 10% discount applies only when the order is at least 100 Gold. Below 100 Gold, no discount may apply."
                 )}
               </p>
             </div>
 
             <form onSubmit={handleCalculate} className="flex gap-2">
               <div className="flex-1">
-                <label htmlFor="trial-price" className="block text-[11px] mb-1" style={{ color: "var(--text-muted)" }}>
-                  {tx("Input Total Belanja (Gold)", "Order Amount (Gold)")}
+                <label htmlFor="trial-price" className="block text-xs mb-1.5" style={{ color: "var(--text-muted)" }}>
+                  {tx("Total Belanja (Gold)", "Order Amount (Gold)")}
                 </label>
                 <input
                   id="trial-price"
@@ -186,7 +184,7 @@ export default function HomePage() {
                   min={0}
                   value={trialPrice}
                   onChange={(e) => setTrialPrice(e.target.value)}
-                  className="w-full px-3 py-2 rounded text-sm font-code"
+                  className="w-full px-3 py-2.5 min-h-[44px] rounded-sm text-sm font-code"
                   style={{ backgroundColor: "var(--bg)", border: "1px solid var(--border)", color: "var(--text)" }}
                 />
               </div>
@@ -194,7 +192,7 @@ export default function HomePage() {
                 <button
                   type="submit"
                   data-testid="trial-calc-btn"
-                  className="btn-outline px-4 py-2 rounded text-xs font-semibold cursor-pointer h-[38px]"
+                  className="btn-outline px-4 min-h-[44px] rounded-sm text-xs font-semibold"
                 >
                   {tx("Hitung", "Calculate")}
                 </button>
@@ -202,19 +200,19 @@ export default function HomePage() {
             </form>
 
             <div
-              className="flex items-center justify-between px-3 py-2.5 rounded text-xs"
+              className="flex items-center justify-between px-3.5 py-3 rounded-sm text-xs"
               style={{ backgroundColor: "var(--surface-elevated)", border: "1px solid var(--border)" }}
             >
-              <span style={{ color: "var(--text-muted)" }}>{tx("Hasil Sistem (Actual):", "System Output (Actual):")}</span>
-              <span className="font-code font-bold text-sm" data-testid="trial-result">
+              <span style={{ color: "var(--text-muted)" }}>{tx("Hasil Sistem (Actual):", "Actual Output:")}</span>
+              <span className="font-code font-semibold text-sm" data-testid="trial-result">
                 {discountedPrice} Gold{" "}
                 {isBugTriggered ? (
-                  <span className="text-[11px] font-normal" style={{ color: "var(--crimson)" }}>
-                    {tx("(Diskon 10% tetap aktif!)", "(10% discount still applied!)")}
+                  <span className="text-xs font-sans font-medium" style={{ color: "var(--crimson)" }}>
+                    {tx("(diskon tetap aktif)", "(discount still applied)")}
                   </span>
                 ) : calcValue >= 100 ? (
-                  <span className="text-[11px] font-normal" style={{ color: "var(--emerald)" }}>
-                    {tx("(Sesuai spec)", "(Matches spec)")}
+                  <span className="text-xs font-sans font-medium" style={{ color: "var(--emerald)" }}>
+                    {tx("(sesuai spec)", "(matches spec)")}
                   </span>
                 ) : null}
               </span>
@@ -224,21 +222,22 @@ export default function HomePage() {
               type="button"
               onClick={handleReportTrialBug}
               data-testid="trial-report-btn"
-              className="w-full btn-gold py-2.5 rounded text-xs font-semibold cursor-pointer flex items-center justify-center gap-2"
+              className="w-full btn-gold py-2.5 min-h-[44px] rounded-sm text-xs font-semibold flex items-center justify-center gap-2"
             >
               {progress.trialQuestDone ? (
                 <>
-                  <CheckCircle2 className="w-4 h-4" />
+                  <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                   {tx("Bug Tercatat (+50 XP & +20 Gold)", "Bug Logged (+50 XP & +20 Gold)")}
                 </>
               ) : (
-                tx("Laporkan Anomali sebagai Bug (+50 XP)", "Report Anomaly as Bug (+50 XP)")
+                tx("Laporkan Anomali (+50 XP)", "Report Anomaly (+50 XP)")
               )}
             </button>
 
             {feedback && (
               <div
-                className="text-xs rounded p-2.5 leading-relaxed"
+                role="status"
+                className="text-xs rounded-sm p-3 leading-relaxed"
                 style={{
                   backgroundColor: feedback.type === "success" ? "var(--emerald-soft)" : "var(--amber-soft)",
                   color: feedback.type === "success" ? "var(--emerald)" : "var(--amber)",
@@ -252,231 +251,180 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* LIVE PROGRESS SUMMARY BAR */}
-      <section className="rpg-card rounded-lg p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      {/* SECTION 2: ENGRAVED GUILD STATUS STRIP (NO BOXED CARD, STRUCTURAL HAIRLINES) */}
+      <section
+        aria-label={tx("Catatan Progres Guild", "Guild Progress Ledger")}
+        className="py-6 flex flex-col md:flex-row md:items-center justify-between gap-6"
+        style={{
+          borderTop: "1px solid var(--border)",
+          borderBottom: "1px solid var(--border)",
+        }}
+      >
         <div className="flex items-center gap-4">
           <div
-            className="w-12 h-12 rounded-lg flex flex-col items-center justify-center shrink-0"
-            style={{ backgroundColor: "var(--gold-soft)", border: "1px solid var(--border-gold)" }}
+            className="font-rpg text-2xl font-bold pr-4"
+            style={{ color: "var(--gold)", borderRight: "1px solid var(--border)" }}
           >
-            <span className="text-[10px] uppercase font-code" style={{ color: "var(--text-muted)" }}>Lv</span>
-            <span className="font-rpg text-lg font-bold leading-none" style={{ color: "var(--gold)" }}>
-              {levelInfo.level}
-            </span>
+            Lv.{levelInfo.level}
           </div>
           <div>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-baseline gap-2.5">
               <span className="font-rpg text-base font-bold">{equippedTitleObj.name}</span>
-              <span
-                className="font-code text-[11px] px-2 py-0.5 rounded"
-                style={{ backgroundColor: "var(--surface-elevated)", color: "var(--text-muted)" }}
-              >
+              <span className="font-code text-xs" style={{ color: "var(--text-muted)" }}>
                 {progress.xp} / {levelInfo.nextXp} XP
               </span>
             </div>
             <div
-              className="w-56 sm:w-72 h-2 rounded-full overflow-hidden mt-2"
-              style={{ backgroundColor: "var(--bg)", border: "1px solid var(--border)" }}
+              className="w-52 sm:w-64 h-1.5 rounded-xs overflow-hidden mt-2"
+              style={{ backgroundColor: "var(--surface-elevated)" }}
             >
               <div
                 className="h-full transition-all duration-300"
                 style={{
                   width: `${levelPercent}%`,
-                  background: "linear-gradient(90deg, var(--arcane), var(--gold))",
+                  backgroundColor: "var(--gold)",
                 }}
               />
             </div>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 text-xs">
-          <div className="flex items-center gap-1.5">
-            <BookOpen className="w-4 h-4" style={{ color: "var(--gold)" }} />
-            <span>
-              <strong>{progress.completedLessons.length}/{LESSONS.length}</strong> Codex
-            </span>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-3 text-xs">
+          <div>
+            <div style={{ color: "var(--text-muted)" }}>Codex</div>
+            <div className="font-code font-semibold text-sm mt-0.5">
+              {progress.completedLessons.length}/{LESSONS.length}
+            </div>
           </div>
-          <div className="flex items-center gap-1.5">
-            <Bug className="w-4 h-4" style={{ color: "var(--crimson)" }} />
-            <span>
-              <strong>{progress.foundBugs.length}/10</strong> {tx("Bug", "Bugs")}
-            </span>
+          <div>
+            <div style={{ color: "var(--text-muted)" }}>{tx("Bug Ditemukan", "Bugs Found")}</div>
+            <div className="font-code font-semibold text-sm mt-0.5">{progress.foundBugs.length}/10</div>
           </div>
-          <div className="flex items-center gap-1.5">
-            <Coins className="w-4 h-4" style={{ color: "var(--gold)" }} />
-            <span>
-              <strong>{progress.coins}</strong> Gold
-            </span>
+          <div>
+            <div style={{ color: "var(--text-muted)" }}>Guild Gold</div>
+            <div className="font-code font-semibold text-sm mt-0.5" style={{ color: "var(--gold)" }}>
+              {progress.coins} G
+            </div>
           </div>
           <Link
             href="/vault"
-            className="btn-outline px-3 py-1.5 rounded text-xs font-semibold flex items-center gap-1.5"
+            className="btn-outline px-4 py-2 min-h-[40px] inline-flex items-center rounded-sm text-xs font-semibold"
           >
-            <Award className="w-3.5 h-3.5" style={{ color: "var(--gold)" }} />
-            {tx("Buka Guild Vault", "Open Guild Vault")}
+            {tx("Tukar Koin di Vault", "Redeem Gold in Vault")}
           </Link>
         </div>
       </section>
 
-      {/* SKYRIM-STYLE HAIRLINE DIVIDER */}
-      <div className="rpg-divider text-xs">
-        <span className="w-2 h-2 rotate-45 inline-block" style={{ backgroundColor: "var(--gold)" }} />
-      </div>
-
-      {/* 5 PILLARS BENTO GRID */}
-      <section className="space-y-5">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <div className="text-xs uppercase tracking-widest font-rpg" style={{ color: "var(--gold)" }}>
-              {tx("Ruang Latihan Guild TestCraft", "TestCraft Guild Chambers")}
-            </div>
-            <h2 className="font-rpg text-2xl font-bold mt-0.5">
-              {tx("5 Pilar Belajar & Praktik QA", "5 Pillars of QA Learning & Practice")}
-            </h2>
+      {/* SECTION 3: FLAGSHIP SPOTLIGHT: BOUNTY BOARD (ASYMMETRIC EDITORIAL SPLIT) */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="lg:col-span-5 space-y-4">
+          <div className="font-rpg text-xs font-semibold" style={{ color: "var(--gold)" }}>
+            {tx("Fitur Utama", "Core Practice")}
           </div>
-          <p className="text-xs" style={{ color: "var(--text-muted)" }}>
+          <h2 className="font-rpg text-2xl sm:text-3xl font-bold leading-snug">
+            Bounty Board: {tx("Uji Aplikasi Asli Melawan Spec", "Test Real Mini-Apps Against PRDs")}
+          </h2>
+          <p className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
             {tx(
-              "Urutan direkomendasikan: Codex → Alchemy BVA/EP → Bounty Bug Hunt → API Relay → Automation Foundry.",
-              "Recommended path: Codex → Alchemy BVA/EP → Bounty Bug Hunt → API Relay → Automation Foundry."
+              "Setiap kontrak menyediakan dua versi build: Sprint 1 berjalan sesuai spesifikasi sebagai pembanding, sementara Sprint 2 menyimpan lima bug nyata pada validasi, kalkulasi, dan batas BVA. Tugasmu menemukan anomali lalu menentukan Severity dan Priority yang tepat.",
+              "Each contract ships with two builds: Sprint 1 follows the specification as a clean baseline, while Sprint 2 hides five real defects across validation, pricing logic, and BVA edges. Catch each defect and triage its Severity and Priority."
             )}
           </p>
+          <Link
+            href="/bug-hunt"
+            className="inline-block text-xs font-semibold underline underline-offset-4 pt-1"
+            style={{ color: "var(--gold)" }}
+          >
+            {tx("Lihat seluruh kontrak Bounty Board", "View all Bounty Board contracts")}
+          </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* 1. Codex */}
-          <Link href="/learn" className="rpg-card rpg-card-hover rounded-lg p-5 space-y-3 block">
-            <div className="flex items-center justify-between">
-              <span className="font-code text-[11px] px-2 py-0.5 rounded" style={{ backgroundColor: "var(--gold-soft)", color: "var(--gold)" }}>
-                01 · CODEX
-              </span>
-              <span className="font-code text-[11px]" style={{ color: "var(--emerald)" }}>
-                {progress.completedLessons.length}/{LESSONS.length} {tx("Bab", "Tomes")}
-              </span>
-            </div>
-            <div className="flex items-start gap-3">
-              <BookOpen className="w-5 h-5 shrink-0 mt-0.5" style={{ color: "var(--gold)" }} strokeWidth={1.75} />
-              <div>
-                <h3 className="font-rpg text-base font-bold">Tomes of QA</h3>
-                <div className="text-xs mt-0.5" style={{ color: "var(--gold)" }}>
-                  {tx("Materi Standar ISTQB & Mini Kuis", "ISTQB Core Lessons & Mini Quizzes")}
-                </div>
-              </div>
-            </div>
-            <p className="text-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>
-              {tx(
-                "7 prinsip testing, STLC, BVA/EP, Defect Lifecycle, Severity vs Priority, hingga dasar API & Playwright.",
-                "7 testing principles, STLC, BVA/EP, Defect Lifecycle, Severity vs Priority, plus API & Playwright basics."
-              )}
-            </p>
-          </Link>
+        <div className="lg:col-span-7 divide-y" style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)", borderColor: "var(--border)" }}>
+          {bugCases.map((bc) => {
+            const foundInCase = bc.bugs.filter((b) =>
+              progress.foundBugs.includes(`${bc.slug}:${b.id}`)
+            ).length;
+            const done = foundInCase === bc.bugs.length;
 
-          {/* 2. Alchemy Forge */}
-          <Link href="/test-design" className="rpg-card rpg-card-hover rounded-lg p-5 space-y-3 block">
-            <div className="flex items-center justify-between">
-              <span className="font-code text-[11px] px-2 py-0.5 rounded" style={{ backgroundColor: "var(--arcane-soft)", color: "var(--arcane)" }}>
-                02 · ALCHEMY
-              </span>
-              <span className="font-code text-[11px]" style={{ color: "var(--arcane)" }}>
-                {progress.completedBvaLabs.length}/3 {tx("Lab", "Labs")}
-              </span>
-            </div>
-            <div className="flex items-start gap-3">
-              <FlaskConical className="w-5 h-5 shrink-0 mt-0.5" style={{ color: "var(--arcane)" }} strokeWidth={1.75} />
-              <div>
-                <h3 className="font-rpg text-base font-bold">Alchemy Forge</h3>
-                <div className="text-xs mt-0.5" style={{ color: "var(--arcane)" }}>
-                  Test Design Studio (BVA &amp; EP)
+            return (
+              <Link
+                key={bc.slug}
+                href={`/bug-hunt/${bc.slug}`}
+                className="group py-5 px-3 -mx-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors hover:bg-[var(--surface)]"
+                style={{ borderColor: "var(--border)" }}
+              >
+                <div className="space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2.5 text-xs">
+                    <span className="font-rpg font-bold" style={{ color: "var(--gold)" }}>
+                      {bc.contractNumber}
+                    </span>
+                    <span className="font-code text-[11px]" style={{ color: "var(--text-muted)" }}>
+                      {bc.difficulty}
+                    </span>
+                    <span className="font-code text-[11px]" style={{ color: "var(--text-muted)" }}>
+                      {bc.fakeUrl}
+                    </span>
+                  </div>
+                  <h3 className="font-rpg text-lg font-bold group-hover:underline underline-offset-4">
+                    {bc.appTitle}
+                  </h3>
+                  <p className="text-xs leading-relaxed max-w-xl" style={{ color: "var(--text-muted)" }}>
+                    {bc.description}
+                  </p>
                 </div>
-              </div>
-            </div>
-            <p className="text-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>
-              {tx(
-                "Latihan meracik input uji titik batas & partisi ekuivalensi dengan evaluasi otomatis persentase coverage.",
-                "Craft optimal boundary values & equivalence partitions with live automated coverage scoring."
-              )}
-            </p>
-          </Link>
 
-          {/* 3. Bounty Board */}
-          <Link href="/bug-hunt" className="rpg-card rpg-card-ornate rpg-card-hover rounded-lg p-5 space-y-3 block">
-            <div className="flex items-center justify-between">
-              <span className="font-code text-[11px] px-2 py-0.5 rounded" style={{ backgroundColor: "var(--crimson-soft)", color: "var(--crimson)" }}>
-                03 · BOUNTY
-              </span>
-              <span className="font-code text-[11px]" style={{ color: "var(--amber)" }}>
-                {progress.foundBugs.length}/10 {tx("Bug", "Bugs")}
-              </span>
-            </div>
-            <div className="flex items-start gap-3">
-              <Bug className="w-5 h-5 shrink-0 mt-0.5" style={{ color: "var(--crimson)" }} strokeWidth={1.75} />
-              <div>
-                <h3 className="font-rpg text-base font-bold">Bounty Board</h3>
-                <div className="text-xs mt-0.5" style={{ color: "var(--crimson)" }}>
-                  Bug Hunting Arena (Sprint 1 vs 2)
+                <div className="shrink-0 text-left sm:text-right">
+                  <div
+                    className="font-code text-sm font-semibold"
+                    style={{ color: done ? "var(--emerald)" : "var(--text)" }}
+                  >
+                    {foundInCase}/{bc.bugs.length} {tx("bug", "bugs")}
+                  </div>
+                  <div className="text-xs mt-0.5" style={{ color: "var(--gold)" }}>
+                    {tx("Buka kontrak", "Open contract")}
+                  </div>
                 </div>
-              </div>
-            </div>
-            <p className="text-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>
-              {tx(
-                "Uji mini-app realistis berdasar Spec/PRD, temukan bug tersembunyi, dan tulis Bug Report dengan penilaian triage.",
-                "Test realistic mini-apps against PRDs, uncover hidden bugs, and log structured bug reports with triage grading."
-              )}
-            </p>
-          </Link>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
 
-          {/* 4. Arcane Relay */}
-          <Link href="/api-lab" className="rpg-card rpg-card-hover rounded-lg p-5 space-y-3 block">
-            <div className="flex items-center justify-between">
-              <span className="font-code text-[11px] px-2 py-0.5 rounded" style={{ backgroundColor: "var(--sapphire-soft)", color: "var(--sapphire)" }}>
-                04 · RELAY
-              </span>
-              <span className="font-code text-[11px]" style={{ color: "var(--sapphire)" }}>
-                {progress.completedApiMissions.length}/4 {tx("Misi", "Missions")}
-              </span>
-            </div>
-            <div className="flex items-start gap-3">
-              <Radio className="w-5 h-5 shrink-0 mt-0.5" style={{ color: "var(--sapphire)" }} strokeWidth={1.75} />
-              <div>
-                <h3 className="font-rpg text-base font-bold">Arcane Relay</h3>
-                <div className="text-xs mt-0.5" style={{ color: "var(--sapphire)" }}>
-                  Real REST API Sandbox
-                </div>
-              </div>
-            </div>
-            <p className="text-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>
-              {tx(
-                "Endpoint REST API nyata (/api/sandbox/*) yang bisa diuji lewat client di web maupun langsung dari Postman & Playwright.",
-                "Live REST API endpoints (/api/sandbox/*) ready to test in-browser or directly from Postman & Playwright."
-              )}
-            </p>
-          </Link>
+      {/* SECTION 4: GRIMOIRE INDEX: HORIZONTAL TYPOGRAPHIC LEDGER */}
+      <section className="space-y-6">
+        <div className="guild-rule">
+          <h2 className="font-rpg text-lg sm:text-xl font-bold whitespace-nowrap px-2">
+            {tx("Jalur Belajar & Ruang Lab", "Curriculum & Practice Chambers")}
+          </h2>
+        </div>
 
-          {/* 5. Golem Foundry */}
-          <Link href="/automation-lab" className="rpg-card rpg-card-hover rounded-lg p-5 space-y-3 md:col-span-2 block">
-            <div className="flex items-center justify-between">
-              <span className="font-code text-[11px] px-2 py-0.5 rounded" style={{ backgroundColor: "var(--gold-soft)", color: "var(--gold)" }}>
-                05 · FOUNDRY
-              </span>
-              <span className="font-code text-[11px]" style={{ color: "var(--emerald)" }}>
-                {progress.completedAutomation.length}/6 {tx("Skenario", "Challenges")} · Playwright / Cypress / Selenium
-              </span>
-            </div>
-            <div className="flex items-start gap-3">
-              <Cpu className="w-5 h-5 shrink-0 mt-0.5" style={{ color: "var(--gold)" }} strokeWidth={1.75} />
-              <div>
-                <h3 className="font-rpg text-base font-bold">Golem Foundry</h3>
-                <div className="text-xs mt-0.5" style={{ color: "var(--gold)" }}>
-                  Automation Practice Lab (Easy &amp; Hard Mode)
+        <div className="divide-y" style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)", borderColor: "var(--border)" }}>
+          {guildChambers.map((ch) => (
+            <Link
+              key={ch.href}
+              href={ch.href}
+              className="group py-5 px-3 -mx-3 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline transition-colors hover:bg-[var(--surface)]"
+              style={{ borderColor: "var(--border)" }}
+            >
+              <div className="md:col-span-1 font-rpg text-sm font-bold" style={{ color: "var(--gold)" }}>
+                {ch.numeral}
+              </div>
+              <div className="md:col-span-3">
+                <div className="font-rpg text-base font-bold group-hover:underline underline-offset-4">
+                  {ch.rpg}
+                </div>
+                <div className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>
+                  {ch.qa}
                 </div>
               </div>
-            </div>
-            <p className="text-xs leading-relaxed" style={{ color: "var(--text-muted)" }}>
-              {tx(
-                "Arena komponen sulit untuk latihan automation: Dynamic ID, AJAX Delayed Element, Flaky Button, Overlapped Layer, Shadow DOM, dan Nested Iframe — lengkap dengan toggle atribut data-testid & snippet locator Playwright.",
-                "Practice tricky real-world automation obstacles: Dynamic ID, AJAX Delays, Flaky Buttons, Overlapped Layers, Shadow DOM, and Nested Iframes — complete with data-testid toggles & Playwright snippets."
-              )}
-            </p>
-          </Link>
+              <p className="md:col-span-6 text-xs sm:text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                {ch.scope}
+              </p>
+              <div className="md:col-span-2 md:text-right font-code text-xs font-semibold" style={{ color: "var(--text)" }}>
+                {ch.stat}
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
     </main>

@@ -7,7 +7,6 @@ import {
   X,
   CheckCircle2,
   AlertTriangle,
-  Sparkles,
   RotateCcw,
 } from "lucide-react";
 import { useProgress } from "@/context/ProgressContext";
@@ -150,8 +149,8 @@ export default function TestDesignPage() {
     <main className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <div className="text-xs uppercase tracking-widest font-rpg" style={{ color: "var(--arcane)" }}>
-            02 · Alchemy Forge — Test Design Studio
+          <div className="font-rpg text-xs font-semibold" style={{ color: "var(--gold)" }}>
+            Alchemy Forge · Test Design Studio
           </div>
           <h1 className="font-rpg text-2xl sm:text-3xl font-bold mt-1">
             {tx(
@@ -236,8 +235,8 @@ export default function TestDesignPage() {
           <form onSubmit={handleAddValue} className="space-y-2">
             <label htmlFor="bva-input" className="block text-xs font-medium" style={{ color: "var(--text-muted)" }}>
               {tx(
-                `Masukkan Data Uji (${scenario.unit}) — ketik angka lalu klik Tambah:`,
-                `Enter Test Data (${scenario.unit}) — type a number and click Add:`
+                `Masukkan Data Uji (${scenario.unit}), lalu tekan Tambah:`,
+                `Enter Test Data (${scenario.unit}), then click Add:`
               )}
             </label>
             <div className="flex gap-2">
@@ -328,9 +327,8 @@ export default function TestDesignPage() {
               onClick={handleEvaluate}
               disabled={values.length === 0}
               data-testid="bva-evaluate-btn"
-              className="btn-gold px-5 py-2.5 rounded text-xs font-semibold cursor-pointer disabled:opacity-50 inline-flex items-center gap-2"
+              className="btn-gold px-5 py-2.5 min-h-[44px] rounded-sm text-xs font-semibold disabled:opacity-50 inline-flex items-center"
             >
-              <Sparkles className="w-4 h-4" />
               {tx("Evaluasi Racikan Data Uji", "Evaluate Test Data Set")}
             </button>
 

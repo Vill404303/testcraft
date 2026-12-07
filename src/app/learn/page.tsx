@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { BookOpen, CheckCircle2, Clock, ArrowRight, Sparkles } from "lucide-react";
+import { BookOpen, CheckCircle2, Clock } from "lucide-react";
 import { getLessons } from "@/data/lessons";
 import { useProgress } from "@/context/ProgressContext";
 import { useLanguage } from "@/context/LanguageContext";
@@ -18,8 +18,8 @@ export default function LearnIndexPage() {
     <main className="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <div className="text-xs uppercase tracking-widest font-rpg" style={{ color: "var(--gold)" }}>
-            01 · Codex — Tomes of QA
+          <div className="font-rpg text-xs font-semibold" style={{ color: "var(--gold)" }}>
+            Codex · Tomes of QA
           </div>
           <h1 className="font-rpg text-2xl sm:text-3xl font-bold mt-1">
             {tx("Kurikulum & Materi QA Terstruktur", "Structured QA Curriculum & Lessons")}
@@ -44,7 +44,7 @@ export default function LearnIndexPage() {
               className="h-full transition-all duration-300"
               style={{
                 width: `${percent}%`,
-                background: "linear-gradient(90deg, var(--arcane), var(--gold))",
+                backgroundColor: "var(--gold)",
               }}
             />
           </div>
@@ -79,8 +79,7 @@ export default function LearnIndexPage() {
                     <Clock className="w-3.5 h-3.5" />
                     {lesson.duration}
                   </span>
-                  <span className="flex items-center gap-1 font-code" style={{ color: "var(--arcane)" }}>
-                    <Sparkles className="w-3.5 h-3.5" />
+                  <span className="font-code" style={{ color: "var(--gold)" }}>
                     +{lesson.xpReward} XP
                   </span>
                 </div>
@@ -108,10 +107,9 @@ export default function LearnIndexPage() {
                     {tx("Selesai", "Completed")}
                   </span>
                 ) : (
-                  <span className="btn-outline px-3.5 py-2 rounded text-xs font-semibold inline-flex items-center gap-1.5">
-                    <BookOpen className="w-3.5 h-3.5" />
+                  <span className="btn-outline px-3.5 py-2 rounded-sm text-xs font-semibold inline-flex items-center gap-1.5">
+                    <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
                     {tx("Baca Bab", "Read Tome")}
-                    <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 )}
               </div>

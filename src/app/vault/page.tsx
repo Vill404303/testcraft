@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Coins,
   Award,
@@ -65,6 +65,15 @@ export default function GuildVaultPage() {
   const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
   const [previewSheet, setPreviewSheet] = useState<QaCheatsheet | null>(null);
 
+  useEffect(() => {
+    if (!previewSheet) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPreviewSheet(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [previewSheet]);
+
   const handleDownload = (sheet: QaCheatsheet) => {
     const mime = sheet.filename.endsWith(".csv") ? "text/csv;charset=utf-8" : "text/markdown;charset=utf-8";
     const blob = new Blob([sheet.content], { type: mime });
@@ -100,7 +109,7 @@ export default function GuildVaultPage() {
                 className="h-full"
                 style={{
                   width: `${levelPercent}%`,
-                  background: "linear-gradient(90deg, var(--arcane), var(--gold))",
+                  backgroundColor: "var(--gold)",
                 }}
               />
             </div>
@@ -405,9 +414,12 @@ export default function GuildVaultPage() {
       {previewSheet && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          style={{ backgroundColor: "rgba(5, 6, 8, 0.78)", backdropFilter: "blur(4px)" }}
+          style={{ backgroundColor: "rgba(5, 6, 8, 0.78)" }}
           role="dialog"
           aria-modal="true"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setPreviewSheet(null);
+          }}
         >
           <div className="rpg-card rpg-card-ornate w-full max-w-2xl max-h-[85vh] rounded-lg flex flex-col overflow-hidden">
             <div

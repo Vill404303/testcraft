@@ -95,14 +95,14 @@ export function RegistrationSandbox({ sprint }: RegistrationSandboxProps) {
       <div className="flex items-center justify-between border-b border-slate-200 pb-3">
         <div>
           <div className="text-sm font-bold text-slate-900">
-            {tx("Portal Karyawan — Registrasi Akun", "Employee Portal — Account Registration")}
+            {tx("Portal Karyawan: Registrasi Akun", "Employee Portal: Account Registration")}
           </div>
           <div className="text-xs text-slate-500">
             {tx("Build aktif: ", "Active build: ")}
             <span className={sprint === 1 ? "font-semibold text-emerald-700" : "font-semibold text-rose-600"}>
               {sprint === 1
                 ? "Sprint 1 (Clean Baseline)"
-                : tx("Sprint 2 (Buggy Build — Cari 5 Bug!)", "Sprint 2 (Buggy Build — Find 5 Bugs!)")}
+                : tx("Sprint 2 (Buggy Build: Cari 5 Bug)", "Sprint 2 (Buggy Build: Find 5 Bugs)")}
             </span>
           </div>
         </div>

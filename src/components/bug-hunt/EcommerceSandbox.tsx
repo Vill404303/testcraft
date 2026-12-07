@@ -149,7 +149,7 @@ export function EcommerceSandbox({ sprint }: { sprint: 1 | 2 }) {
             <span className={sprint === 1 ? "font-semibold text-emerald-700" : "font-semibold text-rose-600"}>
               {sprint === 1
                 ? "Sprint 1 (Clean Baseline)"
-                : tx("Sprint 2 (Buggy Build — Cari 5 Bug!)", "Sprint 2 (Buggy Build — Find 5 Bugs!)")}
+                : tx("Sprint 2 (Buggy Build: Cari 5 Bug)", "Sprint 2 (Buggy Build: Find 5 Bugs)")}
             </span>
           </div>
         </div>

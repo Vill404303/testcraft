@@ -1,23 +1,33 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  ShieldCheck,
-  Coins,
-  Sun,
-  Moon,
-  Menu,
-  X,
-  Cloud,
-  Sparkles,
-  Award,
-  Globe,
-} from "lucide-react";
+import { Coins, Sun, Moon, Menu, X, Cloud, Award, Globe } from "lucide-react";
 import { useProgress } from "@/context/ProgressContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { AuthModal } from "./AuthModal";
+
+function GuildCrestMark() {
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <path
+        d="M12 2.5L4.5 5.8V11.6C4.5 16.4 7.7 20.5 12 21.8C16.3 20.5 19.5 16.4 19.5 11.6V5.8L12 2.5Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
+      <path d="M12 6.5L15.2 11.5L12 16.5L8.8 11.5L12 6.5Z" stroke="currentColor" strokeWidth="1.3" />
+      <circle cx="12" cy="11.5" r="1.4" fill="currentColor" />
+    </svg>
+  );
+}
 
 export function Navbar() {
   const pathname = usePathname();
@@ -35,6 +45,15 @@ export function Navbar() {
   } = useProgress();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
 
   const navLinks = [
     { href: "/learn", rpg: "Codex", qa: tx("Materi", "Lessons") },
@@ -56,19 +75,19 @@ export function Navbar() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           {/* Brand */}
-          <Link href="/" className="flex items-center gap-2.5 group shrink-0" data-testid="nav-brand">
-            <div
-              className="w-9 h-9 rounded flex items-center justify-center transition-colors"
+          <Link href="/" className="flex items-center gap-2.5 shrink-0" data-testid="nav-brand">
+            <span
+              className="w-9 h-9 rounded-sm flex items-center justify-center"
               style={{
-                backgroundColor: "var(--gold-soft)",
+                backgroundColor: "var(--bg)",
                 border: "1px solid var(--border-gold)",
                 color: "var(--gold)",
               }}
             >
-              <ShieldCheck className="w-5 h-5" strokeWidth={1.75} />
-            </div>
+              <GuildCrestMark />
+            </span>
             <div>
-              <div className="font-rpg text-base font-bold leading-none" style={{ color: "var(--gold)" }}>
+              <div className="font-rpg text-base font-bold leading-none" style={{ color: "var(--text)" }}>
                 TESTCRAFT
               </div>
               <div className="text-[11px] mt-0.5" style={{ color: "var(--text-muted)" }}>
@@ -77,7 +96,7 @@ export function Navbar() {
             </div>
           </Link>
 
-          {/* Desktop Dual-Label Navigation */}
+          {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-5" aria-label={tx("Navigasi Utama", "Main Navigation")}>
             {navLinks.map((item) => {
               const active = pathname === item.href || pathname.startsWith(item.href + "/");
@@ -85,11 +104,12 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={active ? "page" : undefined}
                   data-testid={`nav-${item.href.replace("/", "")}`}
-                  className="text-xs py-1.5 transition-colors flex items-center gap-1"
+                  className="text-xs py-2 transition-colors flex items-center gap-1"
                   style={{
                     color: active ? "var(--gold)" : "var(--text)",
-                    borderBottom: active ? "1.5px solid var(--gold)" : "1.5px solid transparent",
+                    borderBottom: active ? "2px solid var(--gold)" : "2px solid transparent",
                   }}
                 >
                   <span className="font-semibold">{item.rpg}</span>
@@ -99,15 +119,14 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right HUD: Level/XP, Guild Gold, Language, Theme, Sync */}
+          {/* Right Controls */}
           <div className="flex items-center gap-2">
-            {/* Compact XP & Title HUD */}
             <Link
               href="/vault"
               className="hidden xl:flex flex-col items-end pr-2"
-              title={`Level ${levelInfo.level} (${progress.xp}/${levelInfo.nextXp} XP) — ${tx(
-                "Klik untuk kelola Gelar",
-                "Click to manage Titles"
+              title={`Level ${levelInfo.level} (${progress.xp}/${levelInfo.nextXp} XP), ${tx(
+                "klik untuk kelola gelar",
+                "click to manage titles"
               )}`}
               data-testid="hud-level"
             >
@@ -120,41 +139,39 @@ export function Navbar() {
                 </span>
               </div>
               <div
-                className="w-28 h-1.5 rounded-full overflow-hidden mt-1"
+                className="w-28 h-1 rounded-xs overflow-hidden mt-1"
                 style={{ backgroundColor: "var(--bg)", border: "1px solid var(--border)" }}
               >
                 <div
                   className="h-full transition-all duration-300"
                   style={{
                     width: `${levelPercent}%`,
-                    background: "linear-gradient(90deg, var(--arcane), var(--gold))",
+                    backgroundColor: "var(--gold)",
                   }}
                 />
               </div>
             </Link>
 
-            {/* Guild Gold Counter */}
             <Link
               href="/vault"
               data-testid="hud-coins"
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded text-xs font-code font-semibold cursor-pointer transition-colors"
+              className="flex items-center gap-1.5 px-2.5 min-h-[36px] rounded-sm text-xs font-code font-semibold"
               style={{
-                backgroundColor: "var(--gold-soft)",
+                backgroundColor: "var(--bg)",
                 border: "1px solid var(--border-gold)",
                 color: "var(--gold)",
               }}
               title={tx(
-                "Guild Gold — Tukarkan dengan Gelar Profil & Cheatsheet QA di Vault",
-                "Guild Gold — Redeem for Profile Titles & QA Cheatsheets in the Vault"
+                "Guild Gold: tukarkan dengan Gelar Profil dan Cheatsheet QA di Vault",
+                "Guild Gold: redeem for Profile Titles and QA Cheatsheets in the Vault"
               )}
             >
-              <Coins className="w-3.5 h-3.5" strokeWidth={1.75} />
+              <Coins className="w-3.5 h-3.5" aria-hidden="true" strokeWidth={1.75} />
               <span>{progress.coins}</span>
             </Link>
 
-            {/* Language Switcher (ID / EN) */}
             <div
-              className="flex items-center p-0.5 rounded text-[11px] font-code"
+              className="flex items-center p-0.5 rounded-sm text-[11px] font-code"
               style={{ backgroundColor: "var(--bg)", border: "1px solid var(--border)" }}
               role="group"
               aria-label={tx("Pilih Bahasa", "Choose Language")}
@@ -163,8 +180,9 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setLang("id")}
+                aria-pressed={lang === "id"}
                 data-testid="lang-btn-id"
-                className="px-2 py-1 rounded font-semibold cursor-pointer transition-colors"
+                className="px-2 py-1 rounded-xs font-semibold transition-colors"
                 style={{
                   backgroundColor: lang === "id" ? "var(--gold-soft)" : "transparent",
                   color: lang === "id" ? "var(--gold)" : "var(--text-muted)",
@@ -175,8 +193,9 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setLang("en")}
+                aria-pressed={lang === "en"}
                 data-testid="lang-btn-en"
-                className="px-2 py-1 rounded font-semibold cursor-pointer transition-colors"
+                className="px-2 py-1 rounded-xs font-semibold transition-colors"
                 style={{
                   backgroundColor: lang === "en" ? "var(--gold-soft)" : "transparent",
                   color: lang === "en" ? "var(--gold)" : "var(--text-muted)",
@@ -186,12 +205,12 @@ export function Navbar() {
               </button>
             </div>
 
-            {/* Theme Toggle */}
             <button
+              type="button"
               onClick={toggleTheme}
               aria-label={tx("Ganti tema gelap atau terang", "Toggle dark or light theme")}
               data-testid="theme-toggle"
-              className="p-2 rounded cursor-pointer btn-outline"
+              className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-sm btn-outline"
               title={
                 theme === "dark"
                   ? tx("Ganti ke Vellum Light", "Switch to Vellum Light")
@@ -199,29 +218,34 @@ export function Navbar() {
               }
             >
               {theme === "dark" ? (
-                <Sun className="w-4 h-4" strokeWidth={1.75} />
+                <Sun className="w-4 h-4" aria-hidden="true" strokeWidth={1.75} />
               ) : (
-                <Moon className="w-4 h-4" strokeWidth={1.75} />
+                <Moon className="w-4 h-4" aria-hidden="true" strokeWidth={1.75} />
               )}
             </button>
 
-            {/* Sync / Auth Button */}
             <button
+              type="button"
               onClick={() => setAuthOpen(true)}
               data-testid="sync-button"
-              className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium cursor-pointer btn-outline"
+              className="hidden sm:flex items-center gap-1.5 px-3 min-h-[36px] rounded-sm text-xs font-medium btn-outline"
             >
-              <Cloud className="w-3.5 h-3.5" style={{ color: user ? "var(--emerald)" : "var(--gold)" }} />
+              <Cloud
+                className="w-3.5 h-3.5"
+                aria-hidden="true"
+                style={{ color: user ? "var(--emerald)" : "var(--gold)" }}
+              />
               <span>{user ? "Synced" : tx("Sync Akun", "Cloud Sync")}</span>
             </button>
 
-            {/* Mobile menu toggle */}
             <button
+              type="button"
               onClick={() => setMobileOpen((o) => !o)}
+              aria-expanded={mobileOpen}
               aria-label={tx("Buka menu navigasi", "Open navigation menu")}
-              className="lg:hidden p-2 rounded cursor-pointer btn-outline"
+              className="lg:hidden p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-sm btn-outline"
             >
-              {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              {mobileOpen ? <X className="w-4 h-4" aria-hidden="true" /> : <Menu className="w-4 h-4" aria-hidden="true" />}
             </button>
           </div>
         </div>
@@ -229,11 +253,11 @@ export function Navbar() {
         {/* Mobile Drawer */}
         {mobileOpen && (
           <div
-            className="lg:hidden px-4 pb-4 pt-2 space-y-2.5"
+            className="lg:hidden px-4 pb-4 pt-3 space-y-3"
             style={{ backgroundColor: "var(--surface)", borderTop: "1px solid var(--border)" }}
           >
             <div
-              className="p-3 rounded flex items-center justify-between text-xs"
+              className="p-3 rounded-sm flex items-center justify-between text-xs"
               style={{ backgroundColor: "var(--bg)", border: "1px solid var(--border)" }}
             >
               <div>
@@ -254,7 +278,7 @@ export function Navbar() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className="px-3 py-2.5 rounded text-xs flex items-center justify-between"
+                    className="px-3 py-2.5 min-h-[44px] rounded-sm text-xs flex items-center justify-between"
                     style={{
                       backgroundColor: active ? "var(--gold-soft)" : "var(--bg)",
                       border: `1px solid ${active ? "var(--border-gold)" : "var(--border)"}`,
@@ -271,19 +295,20 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setLang(lang === "id" ? "en" : "id")}
-                className="btn-outline px-3 py-2 rounded text-xs font-medium cursor-pointer flex items-center justify-center gap-1.5"
+                className="btn-outline px-3 py-2.5 min-h-[44px] rounded-sm text-xs font-medium flex items-center justify-center gap-1.5"
               >
-                <Globe className="w-3.5 h-3.5" style={{ color: "var(--gold)" }} />
-                {lang === "id" ? "Switch to English" : "Ganti ke Indonesia"}
+                <Globe className="w-3.5 h-3.5" aria-hidden="true" style={{ color: "var(--gold)" }} />
+                {lang === "id" ? "English" : "Indonesia"}
               </button>
               <button
+                type="button"
                 onClick={() => {
                   setMobileOpen(false);
                   setAuthOpen(true);
                 }}
-                className="flex-1 btn-outline py-2 rounded text-xs font-medium cursor-pointer flex items-center justify-center gap-2"
+                className="flex-1 btn-outline py-2.5 min-h-[44px] rounded-sm text-xs font-medium flex items-center justify-center gap-2"
               >
-                <Cloud className="w-3.5 h-3.5" />
+                <Cloud className="w-3.5 h-3.5" aria-hidden="true" />
                 {user ? `Synced: ${user.email}` : tx("Sync Akun", "Cloud Sync")}
               </button>
             </div>
@@ -293,23 +318,31 @@ export function Navbar() {
 
       {/* Level-Up & XP Toast Stack */}
       {toasts.length > 0 && (
-        <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-[calc(100vw-2.5rem)]">
+        <div
+          className="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-[calc(100vw-2.5rem)]"
+          aria-live="polite"
+        >
           {toasts.map((t) => (
             <div
               key={t.id}
-              className="rpg-card rpg-card-ornate rounded-lg p-3.5 flex items-start gap-3"
+              className="rpg-card rpg-card-ornate rounded-sm p-3.5 flex items-start gap-3"
               style={{
                 borderColor: t.kind === "levelup" ? "var(--gold)" : "var(--border-gold)",
               }}
             >
               <div
-                className="w-8 h-8 rounded flex items-center justify-center shrink-0"
+                className="w-8 h-8 rounded-sm flex items-center justify-center shrink-0"
                 style={{
-                  backgroundColor: t.kind === "levelup" ? "var(--gold-soft)" : "var(--arcane-soft)",
-                  color: t.kind === "levelup" ? "var(--gold)" : "var(--arcane)",
+                  backgroundColor: t.kind === "levelup" ? "var(--gold-soft)" : "var(--bg)",
+                  border: "1px solid var(--border-gold)",
+                  color: "var(--gold)",
                 }}
               >
-                {t.kind === "levelup" ? <Award className="w-4 h-4" /> : <Sparkles className="w-4 h-4" />}
+                {t.kind === "levelup" ? (
+                  <Award className="w-4 h-4" aria-hidden="true" />
+                ) : (
+                  <Coins className="w-4 h-4" aria-hidden="true" />
+                )}
               </div>
               <div className="flex-1 min-w-0">
                 <div
@@ -323,12 +356,13 @@ export function Navbar() {
                 </p>
               </div>
               <button
+                type="button"
                 onClick={() => dismissToast(t.id)}
                 aria-label={tx("Tutup notifikasi", "Dismiss notification")}
-                className="p-1 cursor-pointer opacity-70 hover:opacity-100"
+                className="p-1 opacity-75 hover:opacity-100"
                 style={{ color: "var(--text-muted)" }}
               >
-                <X className="w-3.5 h-3.5" />
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
           ))}

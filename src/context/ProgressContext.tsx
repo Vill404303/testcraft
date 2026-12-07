@@ -337,7 +337,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       if (levelUpCoins > 0) {
         pushToast(
           "levelup",
-          `Level Up! Lv. ${newLevel.level} — ${newLevel.rankName}`,
+          `Level Up! Lv. ${newLevel.level}: ${newLevel.rankName}`,
           `Kamu naik level dan menerima +${levelUpCoins} Guild Gold! Tukarkan di Guild Vault.`
         );
       } else if (result.xpGain > 0) {

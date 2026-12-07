@@ -37,7 +37,7 @@ export const BUG_CASES: BugCase[] = [
     slug: "form-registrasi",
     contractNumber: "Kontrak #01",
     rpgTitle: "Gerbang Pendaftaran Portal",
-    appTitle: "Portal Karyawan — Form Registrasi Akun",
+    appTitle: "Portal Karyawan: Form Registrasi Akun",
     fakeUrl: "https://portal.testcraft.demo/register",
     difficulty: "NOVICE",
     description:
@@ -159,7 +159,7 @@ export const BUG_CASES: BugCase[] = [
     slug: "mini-ecommerce",
     contractNumber: "Kontrak #02",
     rpgTitle: "Keranjang Nusantara Gear",
-    appTitle: "Nusantara Gear Store — Mini E-Commerce Cart",
+    appTitle: "Nusantara Gear Store: Mini E-Commerce Cart",
     fakeUrl: "https://shop.testcraft.demo/cart",
     difficulty: "ADEPT",
     description:
@@ -224,7 +224,7 @@ export const BUG_CASES: BugCase[] = [
         idealReport:
           "[Cart] Kuantitas produk dapat dikurangi sampai 0 bahkan -1 yang menyebabkan subtotal minus. Expected: Batas minimum Qty adalah 1. Actual: Qty turun ke 0 dan -1.",
         hint1: "Coba klik tombol minus (−) berkali-kali pada produk di keranjang.",
-        hint2: "Klik tombol (−) saat Qty masih 1 — perhatikan Qty berubah jadi 0 lalu -1!",
+        hint2: "Klik tombol (−) saat Qty masih 1, lalu perhatikan Qty berubah jadi 0 dan -1.",
         xpReward: 100,
       },
       {
@@ -284,7 +284,7 @@ export const BUG_CASES_EN: BugCase[] = [
     slug: "form-registrasi",
     contractNumber: "Contract #01",
     rpgTitle: "Gate of Portal Registration",
-    appTitle: "Employee Portal — Account Registration Form",
+    appTitle: "Employee Portal: Account Registration Form",
     fakeUrl: "https://portal.testcraft.demo/register",
     difficulty: "NOVICE",
     description:
@@ -406,7 +406,7 @@ export const BUG_CASES_EN: BugCase[] = [
     slug: "mini-ecommerce",
     contractNumber: "Contract #02",
     rpgTitle: "Nusantara Gear Cart",
-    appTitle: "Nusantara Gear Store — Mini E-Commerce Cart",
+    appTitle: "Nusantara Gear Store: Mini E-Commerce Cart",
     fakeUrl: "https://shop.testcraft.demo/cart",
     difficulty: "ADEPT",
     description:
@@ -471,7 +471,7 @@ export const BUG_CASES_EN: BugCase[] = [
         idealReport:
           "[Cart] Clicking (−) lowers item quantity to 0 and -1, making subtotal negative. Expected: Qty cannot go below 1. Actual: Drops to 0 and -1.",
         hint1: "Click the minus (−) button repeatedly on an item in the cart.",
-        hint2: "Click (−) when Qty is 1 — observe Qty dropping to 0 and -1!",
+        hint2: "Click (−) when Qty is 1 and observe Qty dropping to 0 and -1.",
         xpReward: 100,
       },
       {

@@ -40,7 +40,7 @@ export default function ApiLabPage() {
   const apiMissions: ApiMission[] = [
     {
       id: "api-get-books",
-      title: tx("1. Positive Test — GET Daftar Buku QA", "1. Positive Test — GET QA Books List"),
+      title: tx("1. Positive Test: GET Daftar Buku QA", "1. Positive Test: GET QA Books List"),
       description: tx(
         "Kirim GET ke /api/sandbox/books dan pastikan server membalas HTTP 200 OK.",
         "Send a GET request to /api/sandbox/books and verify the server responds with HTTP 200 OK."
@@ -53,10 +53,10 @@ export default function ApiLabPage() {
     },
     {
       id: "api-post-unauth",
-      title: tx("2. Security Negative Test — POST Tanpa Token", "2. Security Negative Test — POST Without Token"),
+      title: tx("2. Security Negative Test: POST Tanpa Token", "2. Security Negative Test: POST Without Token"),
       description: tx(
-        "Kirim POST ke /api/sandbox/books tanpa Authorization Bearer Token — pastikan server menolak dengan 401 Unauthorized!",
-        "Send a POST to /api/sandbox/books without an Authorization Bearer Token — verify it rejects with 401 Unauthorized!"
+        "Kirim POST ke /api/sandbox/books tanpa Authorization Bearer Token, lalu pastikan server menolak dengan 401 Unauthorized.",
+        "Send a POST to /api/sandbox/books without an Authorization Bearer Token, and verify it rejects with 401 Unauthorized."
       ),
       expectedMethod: "POST",
       expectedPath: "/api/sandbox/books",
@@ -71,7 +71,7 @@ export default function ApiLabPage() {
     },
     {
       id: "api-auth-login",
-      title: tx("3. Auth Flow — Dapatkan Bearer Token", "3. Auth Flow — Obtain Bearer Token"),
+      title: tx("3. Auth Flow: Dapatkan Bearer Token", "3. Auth Flow: Obtain Bearer Token"),
       description: tx(
         "Kirim POST ke /api/sandbox/auth dengan username 'qa_apprentice' & password 'testcraft123' untuk memperoleh token (200 OK).",
         "Send POST to /api/sandbox/auth with username 'qa_apprentice' & password 'testcraft123' to receive a Bearer token (200 OK)."
@@ -89,7 +89,7 @@ export default function ApiLabPage() {
     },
     {
       id: "api-post-created",
-      title: tx("4. Authenticated Create — POST Buku Baru (201)", "4. Authenticated Create — POST New Book (201)"),
+      title: tx("4. Authenticated Create: POST Buku Baru (201)", "4. Authenticated Create: POST New Book (201)"),
       description: tx(
         "Gunakan Bearer Token dari Misi #3 pada header Authorization lalu kirim POST valid ke /api/sandbox/books hingga mendapat 201 Created.",
         "Attach the Bearer Token from Mission #3 in Authorization header and POST a valid book to /api/sandbox/books to get 201 Created."
@@ -205,8 +205,8 @@ export default function ApiLabPage() {
     <main className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <div className="text-xs uppercase tracking-widest font-rpg" style={{ color: "var(--sapphire)" }}>
-            04 · Arcane Relay — Real REST API Sandbox
+          <div className="font-rpg text-xs font-semibold" style={{ color: "var(--gold)" }}>
+            Arcane Relay · Real REST API Sandbox
           </div>
           <h1 className="font-rpg text-2xl sm:text-3xl font-bold mt-1">
             {tx("Latihan API Testing Langsung & via Postman", "Live REST API Testing In-Browser & via Postman")}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cinzel, Inter, JetBrains_Mono } from "next/font/google";
+import { Cinzel, Plus_Jakarta_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { ProgressProvider } from "@/context/ProgressContext";
@@ -12,22 +12,22 @@ const cinzel = Cinzel({
   variable: "--font-cinzel",
 });
 
-const inter = Inter({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
+  variable: "--font-sans",
 });
 
-const jetbrains = JetBrains_Mono({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jetbrains",
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
-  title: "TestCraft — Platform Belajar & Praktik QA Interaktif",
+  title: "TestCraft | Platform Belajar & Praktik QA",
   description:
-    "Belajar Software Quality Assurance dari fondasi Manual QA, Test Design (BVA/EP), Bug Hunting Arena, REST API Sandbox, hingga Web Automation Playwright secara gratis.",
+    "Belajar Software Quality Assurance lewat praktik nyata: Manual QA (ISTQB 4.0), Test Design BVA/EP, Bug Hunting Arena, REST API Sandbox, dan Web Automation Playwright.",
 };
 
 export default function RootLayout({
@@ -39,7 +39,7 @@ export default function RootLayout({
     <html
       lang="id"
       data-theme="dark"
-      className={`${cinzel.variable} ${inter.variable} ${jetbrains.variable}`}
+      className={`${cinzel.variable} ${jakarta.variable} ${plexMono.variable}`}
     >
       <body className="min-h-screen flex flex-col antialiased">
         <LanguageProvider>

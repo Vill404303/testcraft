@@ -174,8 +174,8 @@ await frame.getByRole('button', { name: '${isEn ? "Verify Inside Iframe" : "Veri
     <main className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <div className="text-xs uppercase tracking-widest font-rpg" style={{ color: "var(--gold)" }}>
-            05 · Golem Foundry — Automation Practice Lab
+          <div className="font-rpg text-xs font-semibold" style={{ color: "var(--gold)" }}>
+            Golem Foundry · Automation Practice Lab
           </div>
           <h1 className="font-rpg text-2xl sm:text-3xl font-bold mt-1">
             {tx(
@@ -330,7 +330,7 @@ await frame.getByRole('button', { name: '${isEn ? "Verify Inside Iframe" : "Veri
                         )}
                         {flakyAttempts > 0 && flakyAttempts < 3 && (
                           <span className="text-rose-600 font-medium">
-                            {tx(`Server Sibuk — Coba Lagi (${flakyAttempts}/3)`, `Server Busy — Retry (${flakyAttempts}/3)`)}
+                            {tx(`Server Sibuk, Coba Lagi (${flakyAttempts}/3)`, `Server Busy, Retry (${flakyAttempts}/3)`)}
                           </span>
                         )}
                         {flakyAttempts >= 3 && (

@@ -65,7 +65,7 @@ export const LESSONS: Lesson[] = [
         body: "Standar internasional ISTQB CTFL 4.0 merangkum tujuh hukum penting yang wajib dipahami setiap tester:",
         bullets: [
           "1. Testing menunjukkan adanya defect, bukan membuktikan aplikasi 100% bebas bug.",
-          "2. Exhaustive testing (menguji semua kombinasi input) itu mustahil — kita butuh teknik desain tes & prioritas risiko.",
+          "2. Exhaustive testing (menguji semua kombinasi input) itu mustahil, sehingga kita butuh teknik desain tes dan prioritas risiko.",
           "3. Early testing (Shift-Left) menghemat biaya dan waktu jauh lebih besar daripada memperbaiki bug di produksi.",
           "4. Defect clustering: sebagian besar bug biasanya menumpuk di segelintir modul yang kompleks.",
           "5. Pesticide paradox: menjalankan test case yang sama terus-menerus lama-lama tidak akan menemukan bug baru.",
@@ -146,7 +146,7 @@ export const LESSONS: Lesson[] = [
         ],
         callout: {
           label: "Praktik di TestCraft",
-          text: "Di Bounty Board (Bug Hunting Arena), kamu bisa melihat perbedaan Sprint 1 (Clean) dan Sprint 2 (Buggy) — itulah simulasi nyata Regression Testing!",
+          text: "Di Bounty Board (Bug Hunting Arena), kamu bisa membandingkan Sprint 1 (Clean) dan Sprint 2 (Buggy) sebagai simulasi nyata Regression Testing.",
         },
       },
     ],
@@ -270,7 +270,7 @@ export const LESSONS: Lesson[] = [
         ],
       },
       {
-        heading: "Severity vs Priority — Jangan Sampai Tertukar!",
+        heading: "Severity vs Priority: Jangan Sampai Tertukar",
         body: "Banyak pemula menganggap keduanya sama, padahal artinya berbeda jelas:",
         bullets: [
           "Severity (Keparahan Teknis/Bisnis): Seberapa besar kerusakan yang ditimbulkan bug pada sistem (Critical, Major, Minor, Trivial).",
@@ -328,7 +328,7 @@ export const LESSONS: Lesson[] = [
     sections: [
       {
         heading: "Inti API Testing (REST)",
-        body: "UI bisa terlihat baik-baik saja sementara backend menyimpan data salah — di sinilah API Testing berperan cepat dan stabil:",
+        body: "UI bisa terlihat baik-baik saja sementara backend menyimpan data salah. Di sinilah API Testing berperan cepat dan stabil:",
         bullets: [
           "HTTP Methods: GET (ambil data), POST (buat baru), PUT/PATCH (ubah data), DELETE (hapus data).",
           "Status Codes kunci: 200 OK, 201 Created, 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 422 Unprocessable Entity, 500 Internal Server Error.",
@@ -407,7 +407,7 @@ export const LESSONS_EN: Lesson[] = [
         body: "The international ISTQB CTFL 4.0 syllabus summarizes seven essential laws every tester must master:",
         bullets: [
           "1. Testing shows the presence of defects, not their absence.",
-          "2. Exhaustive testing is impossible — we rely on test design techniques and risk prioritization.",
+          "2. Exhaustive testing is impossible, so we rely on test design techniques and risk prioritization.",
           "3. Early testing (Shift-Left) saves vastly more time and cost than fixing bugs in production.",
           "4. Defects cluster together: a small number of complex modules usually contain most defects.",
           "5. Pesticide paradox: repeating the exact same test cases eventually stops finding new bugs.",
@@ -612,7 +612,7 @@ export const LESSONS_EN: Lesson[] = [
         ],
       },
       {
-        heading: "Severity vs. Priority — Never Mix Them Up!",
+        heading: "Severity vs. Priority: Never Mix Them Up",
         body: "Beginners often equate both terms, yet they measure completely different dimensions:",
         bullets: [
           "Severity (Technical/Business Impact): How badly the bug breaks the system (Critical, Major, Minor, Trivial).",
@@ -670,7 +670,7 @@ export const LESSONS_EN: Lesson[] = [
     sections: [
       {
         heading: "REST API Testing Essentials",
-        body: "A UI can look fine while the backend stores corrupted data — API testing validates contracts fast and reliably:",
+        body: "A UI can look fine while the backend stores corrupted data. API testing validates those contracts fast and reliably:",
         bullets: [
           "HTTP Methods: GET (read), POST (create), PUT/PATCH (update), DELETE (remove).",
           "Key Status Codes: 200 OK, 201 Created, 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 422 Unprocessable Entity, 500 Internal Server Error.",

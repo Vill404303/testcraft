@@ -170,8 +170,8 @@ export default function BugHuntArenaPage() {
       idealReport: matchedBug.idealReport,
       message: already
         ? tx(
-            "Bug ini sudah pernah kamu temukan sebelumnya — berikut referensi Root Cause & Laporan Idealnya.",
-            "You already logged this bug earlier — here is the Root Cause & Ideal Report reference."
+            "Bug ini sudah pernah kamu temukan sebelumnya. Berikut referensi Root Cause dan Laporan Idealnya.",
+            "You already logged this bug earlier. Here is the Root Cause and Ideal Report reference."
           )
         : tx(
             `Bug Tervalidasi! Kamu mendapat +${matchedBug.xpReward} XP & +${bonusCoins} Guild Gold.`,
@@ -491,7 +491,7 @@ export default function BugHuntArenaPage() {
 
               <div>
                 <label htmlFor="bug-title" className="block text-[11px] mb-1" style={{ color: "var(--text-muted)" }}>
-                  {tx("5. Judul Bug (Opsional — format [Modul] Masalah)", "5. Bug Title (Optional — [Module] Issue format)")}
+                  {tx("5. Judul Bug (Opsional, format [Modul] Masalah)", "5. Bug Title (Optional, [Module] Issue format)")}
                 </label>
                 <input
                   id="bug-title"
@@ -618,7 +618,7 @@ export default function BugHuntArenaPage() {
                     </div>
                     {isFound && (
                       <p className="text-[11px]" style={{ color: "var(--text-muted)" }}>
-                        Ideal Triage: {bug.expectedSeverity} / {bug.expectedPriority} — {bug.rootCause}
+                        Ideal Triage: {bug.expectedSeverity} / {bug.expectedPriority}. {bug.rootCause}
                       </p>
                     )}
                   </div>
